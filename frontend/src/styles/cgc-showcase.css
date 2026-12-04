@@ -3,3 +3,121 @@
 .cgc-showcase [hidden]{display:none}.cgc-showcase__heading .sarva-partners__action{white-space:nowrap;flex-shrink:0}
 .cgc-workspace__actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 20px}.cgc-workspace__actions a{padding:10px 14px;color:#204535;font-weight:650}.cgc-showcase .cgc-workspace__primary{background:#204535;color:white;border-color:#204535}.cgc-workspace__access{display:grid;grid-template-columns:1fr minmax(180px,260px);gap:12px;align-items:center;border:1px solid #c8d8c6;border-radius:10px;padding:18px;margin-bottom:18px;background:#fff}.cgc-workspace__access small{grid-column:1/-1;color:#53665e}.cgc-workspace__status{display:inline-block;border-radius:20px;padding:4px 10px;background:#edf0eb;margin-left:12px;font-weight:700}.cgc-workspace__status.is-pending{background:#fff0d7}.cgc-workspace__status.is-published{background:#e0efdd}.cgc-workspace__status.is-changes-requested{background:#fff0e9}.cgc-showcase__form summary,.cgc-showcase__item summary{cursor:pointer;font-weight:650;margin:12px 0}.cgc-showcase__form details>label{margin-top:14px}.cgc-showcase progress{width:100%;accent-color:#204535}.cgc-showcase__items p{white-space:pre-wrap;overflow-wrap:anywhere}.cgc-showcase__actions a{overflow-wrap:anywhere}@media(max-width:720px){.cgc-workspace__access{grid-template-columns:1fr}.cgc-workspace__actions>*{flex:1 1 160px}.cgc-workspace__status{margin:8px 0;display:table}}
 .cgc-showcase .cgc-delete-button{color:#9e281d;border-color:#bf817a;background:#fff8f6}.cgc-delete-panel{background:#fffaf7;border:2px solid #bf817a;border-radius:10px;padding:22px;margin:24px 0;scroll-margin-top:220px}.cgc-delete-panel h3{color:#8c271c}.cgc-delete-panel textarea{min-height:110px}.cgc-delete-panel p{overflow-wrap:anywhere}.cgc-delete-panel form{margin-top:18px}.cgc-delete-panel :disabled{opacity:.55}.cgc-delete-panel>div{padding:10px 0;border-top:1px solid #e2c9c3}
+.sarva-cgc .cgc-showcase {
+    margin: 24px 0 32px;
+    padding: clamp(18px, 3vw, 28px);
+    border-color: var(--border);
+    border-radius: 0;
+    background: var(--primary-soft);
+}
+
+.sarva-cgc .cgc-showcase__heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+}
+
+.sarva-cgc .cgc-showcase__heading h2 {
+    margin: 6px 0 4px;
+    font-size: clamp(20px, 2vw, 25px);
+}
+
+.sarva-cgc .cgc-showcase__heading p {
+    margin: 0;
+}
+
+.sarva-cgc .cgc-showcase__heading > button {
+    min-height: 44px;
+    border-color: var(--primary-strong);
+    border-radius: 0;
+    background: var(--primary-strong);
+    color: var(--surface);
+    font-size: 14px;
+}
+
+.sarva-cgc .cgc-showcase__heading > button:hover {
+    background: var(--primary);
+}
+.cgc-showcase .cgc-showcase__content {
+    margin-top: 18px;
+    padding: clamp(14px, 2.5vw, 24px);
+    border: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.cgc-showcase__content > .cgc-workspace__actions {
+    align-items: center;
+    margin: 0 0 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.cgc-showcase__content > p,
+.cgc-showcase__content .cgc-workspace__actions {
+    font-size: 14px;
+}
+
+.cgc-showcase__content .cgc-showcase__filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 12px 16px;
+    padding: clamp(12px, 2vw, 18px);
+    border: 1px solid var(--border);
+    background: var(--page-bg);
+}
+
+.cgc-showcase__content :is(input, select, textarea, button, .cgc-showcase__item) {
+    border-radius: 0;
+}
+
+.cgc-showcase__content :is(input:not([type="checkbox"]), select, button) {
+    min-height: 42px;
+}
+
+.cgc-showcase__content .cgc-showcase__error {
+    padding: 10px 14px;
+    border-inline-start: 3px solid var(--danger);
+    border-radius: 0;
+}
+
+.cgc-showcase__content .cgc-showcase__form {
+    padding: clamp(12px, 2vw, 20px);
+    border: 1px solid var(--border);
+    border-radius: 0;
+}
+
+.cgc-showcase__form > h3 {
+    margin-top: 0;
+}
+
+.cgc-showcase__resultsHeading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 16px;
+    margin-bottom: 12px;
+}
+
+.cgc-showcase__resultsHeading :is(h3, p) {
+    margin: 0;
+}
+
+.cgc-showcase__resultsHeading p,
+.cgc-showcase__pagination {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.cgc-showcase__empty {
+    margin: 0;
+    padding: 16px;
+    border: 1px dashed var(--border);
+    text-align: center;
+}
+
+@media (max-width: 720px) {
+    .cgc-showcase__content .cgc-showcase__filters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

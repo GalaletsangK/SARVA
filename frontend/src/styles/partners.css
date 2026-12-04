@@ -1,5 +1,68 @@
 .sarva-partners{max-width:1200px;margin:0 auto;padding:48px 24px 64px;color:var(--text,#183b32)}
-.sarva-partners__heading{max-width:780px;margin-bottom:32px}.sarva-partners__heading>span,.sarva-partners__tag{font-size:12px;letter-spacing:.1em;font-weight:700;color:#83602f}.sarva-partners h1{font-size:clamp(32px,4vw,48px);line-height:1.12;margin:14px 0}.sarva-partners p{line-height:1.65}.sarva-partners__heading p{font-size:18px;color:#53665e}
+.sarva-partners--landing {
+    max-width: none;
+}
+
+.sarva-partners--landing > .sarva-partners__grid {
+    margin-inline: clamp(18px, 4vw, 64px);
+    gap: clamp(14px, 1.8vw, 28px);
+}
+
+.sarva-partners__heading {
+    margin: 0 0 20px;
+    padding: 16px max(24px, calc((100% - 1152px) / 2)) 22px;
+    background: #f8f8f8;
+}
+
+.sarva-partners--landing > .sarva-partners__heading {
+    position: relative;
+    isolation: isolate;
+    padding-block: clamp(17px, 2.9vw, 36px);
+    border-bottom: 1px solid var(--border);
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+}
+
+.sarva-partners--landing > .sarva-partners__heading::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 auto;
+    width: min(49%, 720px);
+    background: url("../assets/partners-globe-peach.jpg") center / cover no-repeat;
+    mask-image: linear-gradient(to right, transparent, #000 32%);
+}
+
+@media (max-width: 1050px) {
+    .sarva-partners--landing > .sarva-partners__heading {
+        padding-bottom: calc(clamp(82px, 16vw, 128px) + 14px);
+    }
+
+    .sarva-partners--landing > .sarva-partners__heading::after {
+        inset: auto 0 0;
+        width: 100%;
+        height: clamp(82px, 16vw, 128px);
+        background-position: center 53%;
+        mask-image: linear-gradient(to bottom, transparent, #000 27%);
+    }
+}
+
+.sarva-partners--landing > .sarva-partners__heading > p {
+    color: var(--text);
+}
+
+.sarva-partners__heading>span,.sarva-partners__tag{font-size:12px;letter-spacing:.1em;font-weight:700;color:#83602f}.sarva-partners h1{font-size:clamp(32px,4vw,48px);line-height:1.12;margin:14px 0}.sarva-partners p{line-height:1.65}
+.sarva-partners__heading h1 {
+    margin: 4px 0 2px;
+}
+
+.sarva-partners__heading p {
+    max-width: 55ch;
+    margin: 0;
+    font-size: 18px;
+    color: #53665e;
+}
+
 .sarva-partners__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.sarva-partners__card{background:#fffefa;border:1px solid #d9ddd4;border-top:4px solid #b77d42;border-radius:14px;padding:28px;display:flex;flex-direction:column;align-items:flex-start}.sarva-partners__card h2{font-size:25px;line-height:1.25;margin:16px 0 4px}.sarva-partners__action{margin-top:auto;display:inline-flex;gap:16px;background:#244d3c;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:700}.sarva-partners__action:hover{background:#15382a}.sarva-partners a:focus-visible{outline:3px solid #b77d42;outline-offset:4px}.sarva-partners__next{margin-top:32px;padding:24px;background:#edf2ec;border-radius:12px}.sarva-partners__next h2{margin-top:0}.sarva-partners__pending{color:#637268;font-style:italic}@media(max-width:720px){.sarva-partners{padding:32px 18px}.sarva-partners__grid{grid-template-columns:1fr}}
 
 .sarva-partners__card--wef{background:linear-gradient(90deg,rgba(10,36,46,.94),rgba(10,36,46,.65)),url('../assets/wef-windmill.jpg') center/cover;color:#fff;border-color:#52676b;border-top-color:#d8ac70}.sarva-partners__card--wef .sarva-partners__tag{color:#efc68b}.sarva-partners__card--wef .sarva-partners__action{background:#fff8eb;color:#173e43}.sarva-partners__logos{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#fff;border-radius:8px;margin-bottom:24px;max-width:100%;box-sizing:border-box}.sarva-partners__logos img{width:160px;max-width:65%;height:58px;object-fit:contain}.sarva-partners__logos img.is-nwo{width:42px;max-width:25%;height:68px}.sarva-partners__labLogo{margin-bottom:24px;min-height:92px;display:flex;align-items:center}.sarva-partners__labLogo img{width:250px;max-width:100%;height:90px;object-fit:contain}.sarva-partners__supporters{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:36px;margin-top:32px;padding:22px;background:#fff;border:1px solid #d9ddd4;border-radius:12px}.sarva-partners__supporters img{width:170px;height:70px;object-fit:contain}.sarva-partners__supporters img[alt="NWO"]{width:44px;height:82px}
@@ -22,3 +85,321 @@
 /* Official NWU acronym artwork includes a square white artboard; frame its central mark. */
 .sarva-cgc__logo img[alt="North-West University logo"]{height:60px;object-fit:cover;object-position:center}
 .sarva-cgc__cardLogos img[alt="North-West University"],.sarva-partners__supporters img[alt="North-West University"]{object-fit:cover;object-position:center}
+
+.sarva-partners__card--featured {
+    padding: clamp(18px, 2.25vw, 30px);
+}
+
+.sarva-partners__card--featured h2 {
+    margin: 6px 0 0;
+    font-size: clamp(20px, 1.65vw, 24px);
+}
+
+.sarva-partners__card--featured p {
+    max-width: 54ch;
+    margin: 8px 0 16px;
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.sarva-partners--landing .sarva-partners__card {
+    border: 1px solid var(--border);
+    border-radius: 0;
+    background: var(--surface);
+    box-shadow: 0 6px 18px var(--shadow);
+}
+
+.sarva-partners--landing .sarva-partners__tag {
+    color: var(--accent-strong);
+    font-size: 11px;
+}
+
+.sarva-partners--landing .sarva-partners__card > .sarva-partners__action {
+    box-sizing: border-box;
+    justify-content: center;
+    width: 176px;
+    max-width: 100%;
+    min-height: 44px;
+    gap: 8px;
+    padding: 8px 12px;
+    margin-top: auto;
+    border-radius: 0;
+    font-size: 14px;
+}
+
+.sarva-partners--landing .sarva-partners__action {
+    align-items: center;
+    background: var(--primary-strong);
+}
+
+.sarva-partners--landing .sarva-partners__action:hover {
+    background: var(--primary);
+}
+
+.sarva-partners__externalIcon {
+    display: inline-grid;
+    flex: 0 0 16px;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    background: linear-gradient(#69aef8, #326fc7);
+    color: #fff;
+    font: 900 13px/1 var(--font-sans);
+}
+
+.sarva-partners.sarva-partners--landing {
+    padding-top: 0;
+    padding-inline: 0;
+    padding-bottom: clamp(16px, 2vw, 24px);
+    background: var(--page-bg);
+}
+
+.sarva-partners--landing .sarva-partners__heading {
+    margin-bottom: clamp(36px, 4vw, 56px);
+}
+
+.sarva-partners--landing > .sarva-partners__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+    .sarva-partners--landing > .sarva-partners__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.sarva-partners__logoStrip {
+    margin-top: 28px;
+    padding: clamp(16px, 2.5vw, 28px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #fff;
+}
+
+.sarva-partners__logoStrip h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 18px;
+    color: var(--primary-strong);
+}
+
+.sarva-partners__logoStrip h2::after {
+    content: "";
+    flex: 0 0 28px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--success);
+}
+
+.sarva-partners__logoStrip ul {
+    display: grid;
+    grid-template-columns: 0.65fr 1.65fr repeat(7, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sarva-partners__logoStrip li {
+    display: grid;
+    place-items: center;
+    padding: 4px 10px;
+}
+
+.sarva-partners__logoStrip li + li {
+    border-inline-start: 1px solid var(--border);
+}
+
+.sarva-partners__logoStrip img {
+    width: 100%;
+    height: 64px;
+    object-fit: contain;
+}
+
+.sarva-partners__logoStrip img[alt="North-West University"] {
+    width: min(100%, 76px);
+    object-fit: cover;
+}
+
+@media (max-width: 900px) {
+    .sarva-partners__logoStrip ul {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 16px;
+    }
+
+    .sarva-partners__logoStrip li:nth-child(3n + 1) {
+        border-inline-start: 0;
+    }
+}
+
+.sarva-partners--landing .sarva-partners__next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-top: clamp(24px, 3vw, 40px);
+    padding-block: clamp(16px, 2vw, 22px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--primary-soft);
+}
+
+.sarva-partners--landing .sarva-partners__next > div {
+    flex: 1 1 26rem;
+}
+
+.sarva-partners--landing .sarva-partners__next > .sarva-partners__action {
+    box-sizing: border-box;
+    justify-content: center;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 8px 14px;
+    margin-top: 0;
+    border-radius: 0;
+    background: var(--accent-strong);
+    font-size: 14px;
+    text-align: center;
+}
+
+.sarva-partners--landing .sarva-partners__next > .sarva-partners__action:hover {
+    background: var(--accent);
+    color: var(--text);
+}
+
+.sarva-partners--landing .sarva-partners__next h2 {
+    margin-bottom: 4px;
+    font-size: clamp(19px, 1.5vw, 22px);
+    line-height: 1.25;
+}
+
+.sarva-partners--landing .sarva-partners__next p {
+    max-width: 80ch;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.sarva-partners--landing > .sarva-partners__next,
+.sarva-partners--landing > .sarva-partners__logoStrip {
+    padding-inline: clamp(18px, 4vw, 64px);
+    border-inline: 0;
+    border-radius: 0;
+}
+
+.sarva-cgc {
+    padding-block: clamp(24px, 4vw, 48px) 40px;
+}
+
+.sarva-cgc .sarva-cgc__back {
+    margin-bottom: 16px;
+    color: var(--primary-strong);
+    font-size: 14px;
+    text-underline-offset: 0.2em;
+}
+
+.sarva-cgc .sarva-cgc__heading {
+    margin-bottom: 24px;
+    padding: clamp(20px, 3.5vw, 38px);
+    border-inline-start: 4px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+}
+
+.sarva-cgc__heading h1 {
+    margin: 0;
+}
+
+.sarva-cgc__intro h2,
+.sarva-cgc__sectionTitle,
+.sarva-cgc__sources h2 {
+    margin: 0 0 8px;
+    font-size: clamp(20px, 2vw, 25px);
+    line-height: 1.25;
+}
+
+.sarva-cgc__intro p,
+.sarva-cgc__sources p {
+    max-width: 88ch;
+    margin: 0;
+}
+
+.sarva-cgc__sectionTitle {
+    margin-bottom: 16px;
+}
+
+.sarva-cgc .sarva-cgc__grid {
+    gap: 18px;
+}
+
+.sarva-cgc .sarva-cgc__centre,
+.sarva-cgc .sarva-cgc__sources {
+    padding: clamp(18px, 2.4vw, 26px);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    background: var(--surface);
+}
+
+.sarva-cgc .sarva-cgc__centre {
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.sarva-cgc__centre .sarva-cgc__logo {
+    height: 64px;
+    margin-bottom: 14px;
+}
+
+.sarva-cgc__centre .sarva-partners__tag {
+    color: var(--accent-strong);
+    font-size: 11px;
+}
+
+.sarva-cgc__centre h3 {
+    margin: 6px 0 0;
+    font-size: 21px;
+    line-height: 1.25;
+}
+
+.sarva-cgc__centre p {
+    margin: 8px 0 0;
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.sarva-cgc__centre .sarva-cgc__note {
+    font-size: 13px;
+}
+
+.sarva-cgc__centre .sarva-partners__action {
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    border-radius: 0;
+    background: var(--primary-strong);
+    font-size: 14px;
+}
+
+.sarva-cgc__centre .sarva-partners__action:hover {
+    background: var(--primary);
+}
+
+.sarva-cgc__sourceLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin-top: 14px;
+}
+
+.sarva-cgc__sourceLinks a {
+    color: var(--primary-strong);
+    text-underline-offset: 0.2em;
+}
+
+@media (min-width: 1050px) {
+    .sarva-cgc .sarva-cgc__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
