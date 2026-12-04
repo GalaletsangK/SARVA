@@ -1,6 +1,6 @@
 import React, { Suspense, lazy } from "react";
 import ReactDOM from "react-dom/client";
-import { createBrowserRouter, RouterProvider, Navigate } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Navigate, Outlet, ScrollRestoration } from "react-router-dom";
 
 import PageLoading from "./components/PageLoading.jsx";
 import RouteError from "./components/RouteError.jsx";
@@ -31,7 +31,7 @@ const DataHealth = lazy(() => import("./pages/DataHealth.jsx"));
 const MunicipalRiskProfiler = lazy(() => import("./pages/MunicipalRiskProfiler.jsx"));
 const MdbBoundaryPreview = lazy(() => import("./pages/MdbBoundaryPreview.jsx"));
 
-const router = createBrowserRouter([
+const pageRoutes = [
     {
         element: <HomeLayout />,
         errorElement: <RouteError />,
@@ -144,6 +144,18 @@ const router = createBrowserRouter([
                 ),
             },
         ],
+    },
+];
+
+const router = createBrowserRouter([
+    {
+        element: (
+            <>
+                <Outlet />
+                <ScrollRestoration />
+            </>
+        ),
+        children: pageRoutes,
     },
 ]);
 
