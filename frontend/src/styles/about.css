@@ -1,29 +1,38 @@
 .sarva-aboutPage {
+    --about-gutter: clamp(22px, 4vw, 64px);
     box-sizing: border-box;
     min-height: 100vh;
-    padding: 54px clamp(22px, 4vw, 64px) 82px;
+    padding: 0 var(--about-gutter) 82px;
     background: var(--page-bg);
     color: var(--text);
 }
 
 .sarva-aboutPage__hero {
+    box-sizing: border-box;
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
-    gap: clamp(24px, 4vw, 56px);
-    align-items: stretch;
-    max-width: 1240px;
-    margin: 0 auto 34px;
-    padding: clamp(28px, 4vw, 50px);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background:
-        linear-gradient(135deg, rgba(16, 38, 31, 0.92), rgba(32, 58, 49, 0.72)),
-        radial-gradient(circle at 82% 20%, rgba(215, 168, 77, 0.32), transparent 34%);
+    grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.65fr);
+    gap: 14px clamp(16px, 3vw, 36px);
+    align-content: center;
+    align-items: center;
+    margin: 0 calc(0px - var(--about-gutter));
+    padding-block: clamp(40px, 6vw, 74px) clamp(18px, 2vw, 28px);
+    padding-inline: max(var(--about-gutter), calc((100% - 1240px) / 2 + var(--about-gutter)));
+    border-block: 1px solid var(--border);
+    background-color: var(--primary);
+    background-image:
+        linear-gradient(105deg, rgba(16, 38, 31, 0.94), rgba(32, 58, 49, 0.62)),
+        var(--about-hero-image, none);
+    background-position: center;
+    background-size: cover;
     color: var(--surface);
+    font-family: "Times New Roman", Times, serif;
     box-shadow: 0 20px 48px rgba(50, 43, 34, 0.14);
 }
 
-.sarva-aboutPage__hero span,
+.sarva-aboutPage__heroHeading {
+    grid-column: 1 / -1;
+}
+
 .sarva-aboutPage__eyebrow,
 .sarva-aboutPage__risk span {
     color: var(--ochre);
@@ -33,46 +42,76 @@
     text-transform: uppercase;
 }
 
+.sarva-aboutPage__heroHeading > span {
+    color: var(--ochre);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
 .sarva-aboutPage__hero h1 {
-    max-width: 800px;
-    margin: 12px 0 18px;
-    font-size: clamp(44px, 6vw, 82px);
-    line-height: 0.98;
+    margin: 10px 0 0;
+    font-size: clamp(34px, 4.8vw, 60px);
+    font-weight: 700;
+    line-height: 1.12;
     letter-spacing: 0;
+}
+
+.sarva-aboutPage__hero > div > p {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.65;
 }
 
 .sarva-aboutPage__hero p {
     max-width: 720px;
     margin: 0;
     color: rgba(255, 253, 247, 0.86);
-    font-size: clamp(18px, 2vw, 24px);
+    font-size: clamp(16px, 1.6vw, 19px);
     font-weight: 650;
     line-height: 1.45;
 }
 
 .sarva-aboutPage__hero aside {
     display: grid;
-    align-content: end;
-    gap: 10px;
-    padding: 24px;
+    gap: 6px;
+    padding: clamp(12px, 1.4vw, 16px);
     border: 1px solid rgba(255, 253, 247, 0.22);
     border-radius: 8px;
-    background: rgba(255, 253, 247, 0.08);
+    background: rgba(16, 38, 31, 0.38);
+    box-shadow: 0 6px 18px rgba(8, 23, 19, 0.35);
 }
 
 .sarva-aboutPage__hero aside strong {
-    font-size: 22px;
+    font-size: clamp(20px, 1.65vw, 24px);
+    font-weight: 700;
+    line-height: 1.25;
 }
 
 .sarva-aboutPage__hero aside p {
     font-size: 15px;
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+@media (min-width: 901px) {
+    .sarva-aboutPage__hero aside {
+        position: relative;
+        align-self: end;
+        justify-self: end;
+        max-width: 300px;
+        box-sizing: border-box;
+        margin-block-start: clamp(8px, 2vh, 22px);
+        inset-inline-start: clamp(0px, calc((100vw - 1240px) / 2 - var(--about-gutter)), 80px);
+    }
 }
 
 .sarva-aboutPage__actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 26px;
+    margin-top: clamp(30px, 5vw, 76px);
 }
 
 .sarva-aboutPage__actions a {
@@ -82,7 +121,7 @@
     min-height: 46px;
     padding: 0 18px;
     border: 1px solid rgba(255, 253, 247, 0.72);
-    border-radius: 7px;
+    border-radius: 0;
     background: var(--surface);
     color: var(--primary-strong);
     font-size: 15px;
@@ -100,26 +139,35 @@
 .sarva-aboutPage__risk,
 .sarva-aboutPage__frameworks {
     display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
-    gap: clamp(22px, 4vw, 54px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(14px, 2vw, 24px);
     max-width: 1240px;
     margin: 0 auto;
-    padding: 34px 0;
+    padding: clamp(24px, 3vw, 36px) 0;
     border-top: 1px solid var(--border);
 }
 
-.sarva-aboutPage__copy {
-    max-width: 880px;
+.sarva-aboutPage__copy,
+.sarva-aboutPage__risk > div:first-child,
+.sarva-aboutPage__frameworks > div:first-child {
+    max-width: 85ch;
+}
+
+.sarva-aboutPage__copy .sarva-aboutPage__eyebrow,
+.sarva-aboutPage__risk > div:first-child > span,
+.sarva-aboutPage__frameworks > div:first-child > span {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--accent-strong);
 }
 
 .sarva-aboutPage__copy h2,
 .sarva-aboutPage__risk h2,
-.sarva-aboutPage__frameworks h2,
-.sarva-aboutPage__pillars h2 {
+.sarva-aboutPage__frameworks h2 {
     margin: 0 0 12px;
     color: var(--primary-strong);
-    font-size: clamp(26px, 3vw, 38px);
-    line-height: 1.08;
+    font-size: clamp(24px, 2.6vw, 34px);
+    line-height: 1.15;
 }
 
 .sarva-aboutPage__copy p,
@@ -128,10 +176,18 @@
 .sarva-aboutPage__pillars p,
 .sarva-aboutPage__definitions p {
     margin: 0 0 14px;
-    color: var(--muted);
-    font-size: 17px;
-    font-weight: 650;
-    line-height: 1.62;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.sarva-aboutPage__copy p:last-child,
+.sarva-aboutPage__risk p:last-child,
+.sarva-aboutPage__frameworks p:last-child,
+.sarva-aboutPage__pillars p:last-child,
+.sarva-aboutPage__definitions p:last-child {
+    margin-bottom: 0;
 }
 
 .sarva-aboutPage__frameworks > div:first-child span {
@@ -144,37 +200,47 @@
 
 .sarva-aboutPage__frameworkGrid {
     display: grid;
-    gap: 14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
 }
 
 .sarva-aboutPage__frameworkGrid article {
-    display: grid;
-    grid-template-columns: 170px minmax(0, 1fr);
-    gap: 18px;
-    padding: 18px;
+    min-width: 0;
     border: 1px solid var(--border);
-    border-radius: 8px;
-    background: rgba(255, 253, 247, 0.78);
+    background: var(--surface);
+    box-shadow: 0 4px 12px var(--shadow);
 }
 
 .sarva-aboutPage__frameworkGrid h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     margin: 0;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--primary-soft);
     color: var(--primary-strong);
     font-size: 18px;
     line-height: 1.2;
 }
 
+.sarva-aboutPage__frameworkGrid h3 img {
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+}
+
 .sarva-aboutPage__frameworkGrid article > div {
     display: grid;
-    gap: 10px;
 }
 
 .sarva-aboutPage__frameworkGrid a {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 4px 14px;
-    align-items: center;
-    padding: 12px 0;
+    align-items: start;
+    padding: 12px 16px;
     border-top: 1px solid rgba(56, 90, 72, 0.12);
     color: inherit;
     text-decoration: none;
@@ -182,7 +248,6 @@
 
 .sarva-aboutPage__frameworkGrid a:first-child {
     border-top: 0;
-    padding-top: 0;
 }
 
 .sarva-aboutPage__frameworkGrid strong {
@@ -193,25 +258,34 @@
 
 .sarva-aboutPage__frameworkGrid small {
     grid-column: 1;
-    color: var(--muted);
+    color: var(--text);
     font-size: 14px;
-    font-weight: 650;
+    font-weight: 400;
     line-height: 1.45;
 }
 
-.sarva-aboutPage__frameworkGrid em {
+.sarva-aboutPage__frameworkArrow {
     grid-column: 2;
     grid-row: 1 / span 2;
-    align-self: center;
-    padding: 6px 9px;
-    border: 1px solid rgba(201, 111, 74, 0.28);
-    border-radius: 999px;
-    background: rgba(201, 111, 74, 0.08);
+    align-self: start;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    background: var(--accent-soft);
     color: var(--accent-strong);
-    font-size: 12px;
-    font-style: normal;
-    font-weight: 900;
-    white-space: nowrap;
+    line-height: 1;
+    font-weight: 700;
+}
+
+.sarva-aboutPage__frameworkGrid a:hover,
+.sarva-aboutPage__frameworkGrid a:focus-visible {
+    background: var(--page-bg);
+}
+
+.sarva-aboutPage__frameworkGrid a:focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: -2px;
 }
 
 .sarva-aboutPage__frameworkGrid a:hover strong,
@@ -230,14 +304,29 @@
 
 .sarva-aboutPage__pillars article,
 .sarva-aboutPage__definitions article {
-    padding: 22px;
+    padding: clamp(14px, 2vw, 22px);
     border: 1px solid var(--border);
-    border-radius: 8px;
-    background: rgba(255, 253, 247, 0.78);
+    border-top: 2px solid var(--primary);
+    background: var(--surface);
 }
 
 .sarva-aboutPage__pillars h2 {
-    font-size: 23px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 8px;
+    color: var(--primary-strong);
+    font-size: clamp(19px, 1.8vw, 23px);
+    line-height: 1.2;
+}
+
+.sarva-aboutPage__pillars h2 img {
+    box-sizing: border-box;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    padding: 7px;
+    background: var(--primary-soft);
 }
 
 .sarva-aboutPage__pillars p,
@@ -251,7 +340,7 @@
 
 .sarva-aboutPage__definitions {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
 }
 
@@ -263,37 +352,273 @@
 }
 
 .sarva-aboutPage__citation {
-    padding: 16px;
-    border-left: 5px solid var(--accent);
-    background: rgba(255, 253, 247, 0.78);
-    color: var(--primary-strong) !important;
+    max-width: 85ch;
+    padding: 14px 18px;
+    border-inline-start: 3px solid var(--accent);
+    background: var(--surface);
+}
+
+.sarva-aboutPage__citation h3 {
+    margin: 0 0 6px;
+    color: var(--primary-strong);
+}
+
+.sarva-aboutPage__citation p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.sarva-aboutPage__citation p + p {
+    margin-top: 8px;
+}
+
+.sarva-aboutPage__citation a {
+    color: var(--link);
+    text-underline-offset: 0.2em;
 }
 
 @media (max-width: 900px) {
     .sarva-aboutPage__hero,
-    .sarva-aboutPage__section,
-    .sarva-aboutPage__risk,
-    .sarva-aboutPage__frameworks,
+    .sarva-aboutPage__frameworkGrid,
     .sarva-aboutPage__pillars {
         grid-template-columns: 1fr;
     }
 
     .sarva-aboutPage__hero {
-        padding: 26px;
+        padding-block-start: clamp(30px, 6vw, 54px);
     }
 
     .sarva-aboutPage__definitions {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+}
 
-    .sarva-aboutPage__frameworkGrid article,
-    .sarva-aboutPage__frameworkGrid a {
-        grid-template-columns: 1fr;
+@media (max-width: 520px) {
+    .sarva-aboutPage__definitions {
+        grid-template-columns: minmax(0, 1fr);
     }
+}
+.sarva-aboutPage__history {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding-block: clamp(24px, 3vw, 34px);
+    border-top: 1px solid var(--border);
+}
 
-    .sarva-aboutPage__frameworkGrid em {
-        grid-column: 1;
-        grid-row: auto;
-        justify-self: start;
+.sarva-aboutPage__history h2 {
+    margin: 0 0 6px;
+    color: var(--primary-strong);
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.08;
+}
+
+.sarva-aboutPage__history header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.62;
+}
+
+.sarva-aboutPage__history header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 12px 20px;
+}
+
+.sarva-aboutPage__timelineControls {
+    display: flex;
+    gap: 8px;
+}
+
+.sarva-aboutPage__timelineControls button {
+    min-height: 40px;
+    padding: 6px 12px;
+    border: 1px solid var(--primary-strong);
+    background: var(--primary-strong);
+    color: var(--surface);
+    font: inherit;
+    cursor: pointer;
+}
+
+.sarva-aboutPage__timelineControls button:disabled {
+    border-color: var(--border);
+    background: var(--page-bg);
+    color: var(--muted);
+    cursor: default;
+}
+
+.sarva-aboutPage__timelineControls button:focus-visible,
+.sarva-aboutPage__milestoneDate:focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 3px;
+}
+
+.sarva-aboutPage__timelineStatus {
+    margin: 12px 0 0;
+    color: var(--primary-strong);
+    font-size: 14px;
+}
+
+.sarva-aboutPage__timeline {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(180px, 20%, 228px);
+    gap: 14px;
+    margin: 8px 0 0;
+    padding: 28px 4px 8px;
+    overflow-x: auto;
+    list-style: none;
+}
+
+.sarva-aboutPage__timeline li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+}
+
+.sarva-aboutPage__timeline li[aria-current="step"] {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 2px;
+}
+
+.sarva-aboutPage__timeline li::before {
+    content: "";
+    position: absolute;
+    top: -18px;
+    inset-inline: -8px;
+    height: 2px;
+    background: var(--primary);
+}
+
+.sarva-aboutPage__timeline li:first-child::before {
+    inset-inline-start: 50%;
+}
+
+.sarva-aboutPage__timeline li:last-child::before {
+    inset-inline-end: 0;
+}
+
+.sarva-aboutPage__timeline li::after {
+    content: "";
+    position: absolute;
+    top: -23px;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    transform: translateX(-50%);
+    border: 2px solid var(--primary);
+    border-radius: 50%;
+    background: var(--surface);
+}
+
+.sarva-aboutPage__timeline li[aria-current="step"]::after {
+    border-color: var(--accent-strong);
+    background: var(--accent-strong);
+}
+
+.sarva-aboutPage__timeline .sarva-aboutPage__milestone--future {
+    border: 1px dashed var(--accent-strong);
+    background: var(--accent-soft);
+}
+
+.sarva-aboutPage__milestoneDate {
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 7px 7px 0 0;
+    background: var(--primary-strong);
+    color: var(--surface);
+    font-family: inherit;
+    font-size: 19px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    cursor: pointer;
+}
+
+.sarva-aboutPage__milestoneDate::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    width: 1px;
+    height: 14px;
+    background: var(--primary);
+}
+
+.sarva-aboutPage__timeline li:last-child .sarva-aboutPage__milestoneDate::after {
+    content: "";
+    position: absolute;
+    top: -21px;
+    right: 2px;
+    width: 7px;
+    height: 7px;
+    border-top: 2px solid var(--primary);
+    border-right: 2px solid var(--primary);
+    transform: rotate(45deg);
+}
+
+.sarva-aboutPage__milestone--future .sarva-aboutPage__milestoneDate {
+    background: var(--accent-strong);
+}
+
+.sarva-aboutPage__milestoneIcon {
+    display: grid;
+    place-items: center;
+    min-height: 108px;
+    touch-action: pan-y pinch-zoom;
+    cursor: grab;
+    user-select: none;
+    background: radial-gradient(circle at center, var(--primary-soft) 0 38px, transparent 39px);
+}
+
+.sarva-aboutPage__milestoneIcon img {
+    width: 55px;
+    height: 55px;
+}
+
+.sarva-aboutPage__milestoneIcon--archive {
+    background: var(--page-bg);
+}
+
+.sarva-aboutPage__milestoneIcon--archive img {
+    width: min(100% - 12px, 144px);
+    height: 96px;
+    object-fit: contain;
+    filter: grayscale(1);
+}
+
+.sarva-aboutPage__timeline h3 {
+    display: grid;
+    place-items: center;
+    min-height: 2.5em;
+    margin: 0;
+    padding: 8px 10px;
+    background: var(--primary-soft);
+    color: var(--primary-strong);
+    font-size: 17px;
+    line-height: 1.25;
+    text-align: center;
+}
+
+.sarva-aboutPage__timeline li > p {
+    padding: 12px 14px 16px;
+}
+
+.sarva-aboutPage__timeline p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sarva-aboutPage__timeline {
+        scroll-behavior: smooth;
     }
 }
