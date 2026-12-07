@@ -27,7 +27,7 @@ const history = [
     { date: "2023/24", title: "Capacity and open source", description: "Work focused on technical skills, data integration and open-source workflows.", image: capacity2023, imageAlt: "Illustration of a group discussing weather information" },
     { date: "2024/25", title: "Climate risk intelligence", description: "The Climate Risk Report and collaboration across institutions were a focus.", image: climateRisk2024, imageAlt: "Climate Risk Report and factsheet covers" },
     { date: "2025/26", title: "Platform modernisation", description: "Updates included an improved interface and analytical tools.", icon: toolsIcon },
-    { date: "2026+", title: "Phase 4 vision", description: "The roadmap prioritises interoperability, advanced analytics and decision support.", image: phaseFourVision, imageAlt: "A layered platform connecting people, environmental data and analytics", future: true },
+    { date: "2026+", title: "Phase 4 vision", description: "Modular by design, SARVA connects partner data and services through integrated APIs for smarter risk analysis.", image: phaseFourVision, imageAlt: "A layered platform connecting people, environmental data and analytics", future: true },
 ];
 
 const pillars = [
@@ -201,7 +201,7 @@ export default function About() {
                 <header>
                     <div>
                         <h2 id="sarva-history-title">History &amp; evolution</h2>
-                        <p>From printed atlas to open science and decision support.</p>
+                        <p>From printed atlas to modular, API-driven system</p>
                     </div>
                     <div className="sarva-aboutPage__timelineControls">
                         <button type="button" aria-controls="sarva-history-timeline" disabled={activeMilestone === 0} onClick={() => stepTimeline(-1)}>← Previous</button>
