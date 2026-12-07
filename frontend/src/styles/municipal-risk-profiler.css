@@ -33,14 +33,14 @@
 
 .sarva-muniProfiler__intro span {
     color: var(--accent-strong);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 950;
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 
 .sarva-muniProfiler__intro h1 {
-    margin: 5px 0 6px;
+    margin: 12px 0 14px;
     color: var(--primary-strong);
     font-size: clamp(24px, 2.4vw, 36px);
     line-height: 1;
@@ -72,21 +72,21 @@
 .sarva-muniProfiler__search span,
 .sarva-muniProfiler__search small {
     color: var(--muted);
-    font-size: 13px;
+    font-size: 11px;
     font-weight: 900;
 }
 
 .sarva-muniProfiler__search input {
     width: 100%;
     box-sizing: border-box;
-    min-height: 44px;
-    padding: 10px 12px;
+    min-height: 38px;
+    padding: 7px 10px;
     border: 1px solid var(--border);
-    border-radius: 7px;
+    border-radius: 0;
     background: var(--surface);
     color: var(--text);
     font: inherit;
-    font-size: 15px;
+    font-size: 13px;
     font-weight: 750;
 }
 
@@ -95,7 +95,7 @@
     min-height: 44px;
     padding: 0 18px;
     border: 1px solid var(--accent);
-    border-radius: 7px;
+    border-radius: 0;
     background: var(--accent);
     color: var(--surface);
     cursor: pointer;
@@ -105,6 +105,9 @@
 }
 
 .sarva-muniProfiler__infoButton {
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 13px;
     border-color: var(--border);
     background: var(--surface);
     color: var(--accent-strong);
@@ -1522,9 +1525,9 @@
 }
 
 /* Map-first profiler: natural page height and a compact geographic selector. */
-.sarva-muniProfiler { display:flex; flex-direction:column; height:auto; min-height:0; font-family:var(--font-sans); padding:20px clamp(14px,3vw,36px) 36px; gap:16px; }
+.sarva-muniProfiler { display:flex; flex-direction:column; height:auto; min-height:0; font-family:var(--font-sans); --profiler-page-inset:clamp(14px,3vw,36px); padding:20px var(--profiler-page-inset) 36px; gap:16px; }
 .sarva-muniProfiler__tools { grid-template-columns:minmax(220px,.8fr) minmax(300px,1fr) auto auto; padding:16px; }
-.sarva-muniProfiler__intro h1 { font-size:26px; }
+.sarva-muniProfiler__intro h1 { font-size:32px; }
 .sarva-muniProfiler__intro p { font-weight:400; font-size:13px; }
 .sarva-muniProfiler__mapPanel { position:relative; height:390px; min-height:0; overflow:hidden; }
 .sarva-muniProfiler__map { height:100%; min-height:0; }
@@ -1554,6 +1557,7 @@
 .sarva-muniProfiler__intro h1 { letter-spacing:-.8px; color:#172554; }
 .sarva-muniProfiler__intro small { color:#2563eb; }
 .sarva-muniProfiler input,.sarva-muniProfiler select { color:#172033; background:#fff; border:1px solid #cbd5e1; border-radius:7px; }
+.sarva-muniProfiler .sarva-muniProfiler__search input { border-radius: 0; }
 .sarva-muniProfiler input:focus,.sarva-muniProfiler select:focus { outline:2px solid #93c5fd; outline-offset:2px; }
 .profiler-mapControls { border-radius:12px; padding:16px 20px; gap:10px 20px; }
 .profiler-layerSource { grid-column:1/-1; display:flex; justify-content:space-between; align-items:flex-start; gap:20px; border-top:1px solid var(--border); padding-top:12px; font-size:12px; }
@@ -1576,9 +1580,16 @@
 @media(max-width:600px){.profiler-layerSource{flex-direction:column;gap:10px}.sarva-muniProfiler__mapPanel{height:410px}.profiler-rawLegend{max-width:220px;font-size:11px}}
 
 /* Keep the map and its controls together in a single exploration workspace. */
-.profiler-explorer { display:grid; grid-template-columns:280px minmax(0,1fr); border:1px solid #dbe3ed; border-radius:12px; overflow:hidden; background:white; }
+.profiler-explorer {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    margin-inline: calc(-1 * var(--profiler-page-inset));
+    border: 1px solid #dbe3ed;
+    border-radius: 0;
+    overflow: hidden;
+    background: white;
+}
 .profiler-explorer .profiler-mapControls { display:flex; flex-direction:column; gap:18px; border:0; border-right:1px solid #dbe3ed; border-radius:0; padding:22px; }
-.profiler-mapControls .profiler-controlHeading > span { font-size:10px; font-weight:700; letter-spacing:1.4px; color:#64748b; }
 .profiler-mapControls .profiler-controlHeading h2 { font-size:20px; line-height:1.2; margin:8px 0; letter-spacing:-.4px; }
 .profiler-mapControls .profiler-controlHeading p { line-height:1.5; }
 .profiler-mapControls select { height:42px; font-size:13px; }
@@ -1591,5 +1602,6 @@
 .profiler-rawLegend strong { font-size:13px; }
 .profiler-mapStatus { position:absolute; top:16px; right:60px; padding:10px 14px; border-radius:8px; background:white; box-shadow:0 2px 12px #17255418; font-size:13px; }
 .sarva-muniProfiler__tools { background:transparent; border:0; padding:8px 0 14px; }
+.sarva-muniProfiler__search button { min-height: 38px; padding: 0 14px; font-size: 12px; }
 @media(max-width:900px){.profiler-explorer{grid-template-columns:230px minmax(0,1fr)}.profiler-explorer .profiler-mapControls{padding:16px}}
 @media(max-width:600px){.profiler-explorer{grid-template-columns:1fr}.profiler-explorer .profiler-mapControls{border-right:0;border-bottom:1px solid #dbe3ed;gap:10px}.profiler-mapControls .profiler-controlHeading{display:none}.profiler-explorer .sarva-muniProfiler__mapPanel{height:440px}.profiler-explorer .profiler-layerSource{margin-top:0;padding-top:10px}}
